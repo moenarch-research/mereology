@@ -1,0 +1,26 @@
+name = "Mereology"
+version = "0.1.0"
+description = "Formal theories of parthood, overlap and fusion"
+keywords = ["logic", "mereology", "parthood"]
+homepage = "https://github.com/moenarch-research/mereology"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["Mereology"]
+testDriver = "MereologyTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Mereology"
+
+[[lean_lib]]
+name = "MereologyTest"
+globs = ["MereologyTest.+"]
