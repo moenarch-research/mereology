@@ -71,10 +71,12 @@ theorem Complementation.isLUB_iff_isFusion (h : Complementation α) (hs : s.None
   have hud : u ≤ d := hu.2 fun x hx => (hd x).mpr ⟨hu.1 hx, hdis x hx⟩
   exact ((hd p).mp (hpu.trans hud)).2 (.refl p)
 
+/-- Under strong supplementation it is enough that every nonempty family has an overlap fusion. -/
 theorem UnrestrictedOverlapFusion.unrestrictedFusion (hf : UnrestrictedOverlapFusion α)
     (h : StrongSupplementation α) : UnrestrictedFusion α :=
   fun s hs => (hf s hs).imp fun _ => h.isOverlapFusion_iff_isFusion.mp
 
+/-- Under complementation it is enough that every nonempty family has a least upper bound. -/
 theorem UnrestrictedLUB.unrestrictedFusion (hf : UnrestrictedLUB α) (h : Complementation α) :
     UnrestrictedFusion α :=
   fun s hs => (hf s hs).imp fun _ => (h.isLUB_iff_isFusion hs).mp

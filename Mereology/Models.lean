@@ -35,6 +35,7 @@ namespace NonemptySets
 
 variable {X : Type*}
 
+/-- Nonempty sets overlap iff they have a common member. -/
 theorem overlap_iff {a b : NonemptySets X} : Overlap a b ↔ (a.1 ∩ b.1).Nonempty := by
   constructor
   · rintro ⟨p, hpa, hpb⟩
@@ -106,6 +107,7 @@ theorem isFusion_atoms : IsFusion {a, b} left ∧ IsFusion {a, b} right := by
 theorem isOverlapFusion_wholes : IsOverlapFusion {left, right} left ∧ ¬ right ≤ left := by
   rw [isOverlapFusion_pair]; decide
 
+/-- The two wholes together have no fusion. -/
 theorem not_unrestrictedFusion : ¬ UnrestrictedFusion TwoWholes := fun h => by
   obtain ⟨t, ht⟩ := h.exists_forall_le
   revert t; decide
@@ -166,6 +168,7 @@ theorem unrestrictedLUB : UnrestrictedLUB ThreeAtoms := by
 theorem not_isFusion_atoms (u : ThreeAtoms) : ¬ IsFusion {a, b} u := by
   rw [isFusion_pair]; revert u; decide
 
+/-- The rest of the top without one atom is missing. -/
 theorem not_complementation : ¬ Complementation ThreeAtoms := fun h =>
   have ⟨u, hu⟩ := (unrestrictedLUB.unrestrictedFusion h) {a, b} ⟨a, .inl rfl⟩
   not_isFusion_atoms u hu
@@ -195,6 +198,7 @@ instance : DecidableLE TwoAtoms := inferInstanceAs (DecidableEq TwoAtoms)
 theorem complementation : Complementation TwoAtoms := by
   unfold Complementation; decide
 
+/-- Nothing contains both atoms, so they have no least upper bound. -/
 theorem not_isLUB_atoms (u : TwoAtoms) : ¬ IsLUB {a, b} u := fun h => by
   have ha : a ≤ u := h.1 (.inl rfl)
   have hb : b ≤ u := h.1 (.inr rfl)
