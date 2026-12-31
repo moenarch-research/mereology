@@ -48,10 +48,12 @@ def BinaryFusion (α : Type*) [PartialOrder α] : Prop :=
 
 variable {α : Type*} [PartialOrder α]
 
+/-- Strong supplementation implies weak supplementation. -/
 theorem StrongSupplementation.weakSupplementation (h : StrongSupplementation α) :
     WeakSupplementation α :=
   fun x y hxy => h y x hxy.not_ge
 
+/-- Complementation implies strong supplementation. -/
 theorem Complementation.strongSupplementation (h : Complementation α) :
     StrongSupplementation α := fun x y hxy =>
   let ⟨z, hz⟩ := h x y hxy; ⟨z, (hz z).mp le_rfl⟩

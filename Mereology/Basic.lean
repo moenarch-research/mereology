@@ -73,13 +73,16 @@ theorem IsFusion.nonempty (h : IsFusion s u) : s.Nonempty :=
 theorem IsOverlapFusion.nonempty (h : IsOverlapFusion s u) : s.Nonempty :=
   let ⟨x, hx, _⟩ := (h u).mp (.refl u); ⟨x, hx⟩
 
+/-- A thing is a fusion of itself alone. -/
 theorem isFusion_singleton (x : α) : IsFusion {x} x :=
   ⟨fun _ h => (Set.mem_singleton_iff.mp h).le, fun _ hp => ⟨x, rfl, overlap_of_le hp⟩⟩
 
+/-- A fusion of two things contains both, and each of its parts overlaps one of them. -/
 theorem isFusion_pair :
     IsFusion {x, y} u ↔ (x ≤ u ∧ y ≤ u) ∧ ∀ p ≤ u, Overlap p x ∨ Overlap p y := by
   simp [IsFusion]
 
+/-- An overlap fusion of two things overlaps exactly what overlaps one of them. -/
 theorem isOverlapFusion_pair :
     IsOverlapFusion {x, y} u ↔ ∀ p, Overlap p u ↔ Overlap p x ∨ Overlap p y := by
   simp [IsOverlapFusion]
